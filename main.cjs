@@ -8,7 +8,7 @@ const {createSettings,SIZES}=require('./settings.cjs');
 
 const APP_DIR=path.join(__dirname,'app');
 const BASE={width:560,height:380};
-const BUILTINS=[{id:'builtin:shu',name:'小龙泡泡'},{id:'builtin:priestess',name:'猫猫普瑞赛思'},{id:'builtin:apple-le',name:'苹果乐'}];
+const BUILTINS=[{id:'builtin:shu',name:'小龙泡泡'},{id:'builtin:priestess',name:'猫猫普瑞赛思'}];
 const MIME={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 
 // Pages load from app://pet/ so they can fetch their own files and share one
@@ -104,7 +104,7 @@ ipcMain.handle('pet:get-settings',event=>{if(event.sender!==pet?.webContents)thr
 ipcMain.on('pet:templates',(event,list)=>{
  if(event.sender!==pet?.webContents||!Array.isArray(list))return;
  saved=list.slice(0,100).filter(t=>typeof t?.id==='string'&&/^[a-z0-9_-]{1,64}$/.test(t.id)&&typeof t.name==='string').map(t=>({id:'saved:'+t.id,name:t.name.slice(0,40)}));
- if(settings.get().pet.startsWith('saved:')&&!saved.some(t=>t.id===settings.get().pet))update({pet:'builtin:priestess'});else buildMenu();
+ if(![...BUILTINS,...saved].some(t=>t.id===settings.get().pet))update({pet:'builtin:priestess'});else buildMenu();
 });
 // The maker's 用作桌宠 button.
 ipcMain.on('pet:use',(event,id)=>{if(event.sender!==maker?.webContents||typeof id!=='string')return;update({pet:id});pet?.showInactive()});
