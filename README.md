@@ -6,7 +6,7 @@
 
 ## 安装
 
-到 [Releases](../../releases) 下载最新的 Windows 安装包 `TypingPet-…-nsis.exe`。如果不想安装，也可以下免安装版 `…-portable.exe`。
+到 [Releases](../../releases) 下载最新的 Windows 安装包 `TypingPet-…-setup.exe`。如果不想安装，也可以下免安装版 `…-portable.exe`。
 
 ## 用法
 

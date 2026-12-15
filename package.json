@@ -23,7 +23,6 @@
   "build": {
     "appId": "com.almum.typingpet",
     "productName": "TypingPet",
-    "artifactName": "TypingPet-${version}-${arch}-${target}.${ext}",
     "directories": {
       "output": "release"
     },
@@ -58,7 +57,8 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "打字桌宠",
-      "uninstallDisplayName": "打字桌宠"
+      "uninstallDisplayName": "打字桌宠",
+      "artifactName": "TypingPet-${version}-${arch}-setup.${ext}"
     },
     "portable": {
       "artifactName": "TypingPet-${version}-${arch}-portable.${ext}"

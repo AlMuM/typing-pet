@@ -40,7 +40,7 @@ jobs:
           $version = node -p "require('./package.json').version"
           gh release view "v$version" *> $null
           if ($LASTEXITCODE -eq 0) { Write-Host "Release v$version already exists; bump the version in package.json to publish a new one."; exit 0 }
-          $setup = Get-ChildItem release -Filter "TypingPet-$version-x64-nsis.exe" | Select-Object -First 1
+          $setup = Get-ChildItem release -Filter "TypingPet-$version-x64-setup.exe" | Select-Object -First 1
           $portable = Get-ChildItem release -Filter "TypingPet-$version-x64-portable.exe" | Select-Object -First 1
           if (-not $setup -or -not $portable) { Get-ChildItem release; throw "Build output missing" }
           gh release create "v$version" --target $env:GITHUB_SHA `
