@@ -8,7 +8,7 @@ const {createSettings,SIZES}=require('./settings.cjs');
 
 const APP_DIR=path.join(__dirname,'app');
 const BASE={width:560,height:380};
-const BUILTINS=[{id:'builtin:shu',name:'小龙泡泡'},{id:'builtin:priestess',name:'猫猫普瑞赛思'}];
+const BUILTINS=[{id:'builtin:shu',name:'小龙泡泡'},{id:'builtin:priestess',name:'猫猫普瑞赛思'},{id:'builtin:apple-le',name:'苹果乐（效果待完善）'}];
 const MIME={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 
 // Pages load from app://pet/ so they can fetch their own files and share one

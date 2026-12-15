@@ -9,8 +9,8 @@ export const TEMPLATE_VERSION=1;
 export const BUILTIN_PETS=[
  {id:'shu',name:'小龙泡泡'},
  {id:'priestess',name:'猫猫普瑞赛思'},
- // 苹果乐 is hidden for now: the redraw has too much detail to read as a cartoon.
- // Its files stay in desk-pet/apple-le/ and still load by hand.
+ // The redraw still has too much detail to read as a cartoon; to be improved.
+ {id:'apple-le',name:'苹果乐（效果待完善）'},
 ];
 // What she can react to, and the face each one shows by default. The order
 // is the order the maker lists them in.
