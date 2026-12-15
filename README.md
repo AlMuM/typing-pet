@@ -46,4 +46,4 @@ npm test         # 测试
 npm run dist     # 打 Windows 安装包（在 Windows 上）
 ```
 
-推一个和 `package.json` 版本号一致的 `v*.*.*` 标签，GitHub Actions 就会构建 Windows 安装包并发布 Release。
+每次推到 main，GitHub Actions 都会构建 Windows 安装包。如果 `package.json` 里的版本号还没有对应的 Release，就会自动发布 `v<版本号>`。
