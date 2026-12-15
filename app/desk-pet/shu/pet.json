@@ -1,0 +1,11 @@
+{
+ "format": "catgirlfriend-desk-pet",
+ "version": 1,
+ "id": "shu",
+ "name": "小龙泡泡",
+ "kind": "shu",
+ "colors": {
+  "tint": "#2f56a8",
+  "paw": "#f3d54d"
+ }
+}

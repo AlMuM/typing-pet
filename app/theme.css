@@ -1,0 +1,20 @@
+/* Shared by the full window and desktop pet. Color belongs here, not in components. */
+:root {
+ color-scheme:light dark;
+ --bg:#dedede; --surface:#fafafa; --text:#171717; --muted:#626262;
+ --border:#bcbcbc; --soft:#e8e8e8; --accent:#202020; --error:#ae3030; --danger:var(--error);
+ --ink:#181818; --paper:#f5f5f5; --on-ink:#f5f5f5; --ink-muted:#bcbcbc;
+ --signal:#f3ce49; --on-signal:#181818;
+ --glass:rgba(255,255,255,.80); --veil:rgba(0,0,0,.58);
+ --shadow:0 16px 48px #0004; --tile-shadow:4px 4px 0 #0002;
+ --heading-font:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+ font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+@media(prefers-color-scheme:dark) {
+ :root {
+  --bg:#161616; --surface:#262626; --text:#ededed; --muted:#ababab;
+  --border:#505050; --soft:#333; --accent:#ededed; --error:#f29d9d;
+  --glass:rgba(38,38,38,.88); --veil:rgba(0,0,0,.7);
+  --shadow:0 16px 48px #0008; --tile-shadow:4px 4px 0 #0005;
+ }
+}

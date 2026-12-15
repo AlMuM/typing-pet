@@ -1,0 +1,63 @@
+{
+ "format": "catgirlfriend-desk-pet",
+ "version": 1,
+ "id": "priestess",
+ "name": "猫猫普瑞赛思",
+ "kind": "figure",
+ "colors": {
+  "tint": "#6b4fc8",
+  "paw": "#ffffff"
+ },
+ "layout": {
+  "x": 1660,
+  "top": -180,
+  "scale": 2.6,
+  "desk": 430,
+  "pawSize": 96,
+  "paws": {
+   "L": [
+    1090,
+    770
+   ],
+   "R": [
+    2250,
+    880
+   ]
+  }
+ },
+ "faces": {
+  "idle": "idle.webp",
+  "focus": "focus.webp",
+  "starry": "starry.webp",
+  "sleep": "sleep.webp",
+  "lookup": "lookup.webp",
+  "sulky": "sulky.webp",
+  "cry": "cry.webp",
+  "smug": "smug.webp",
+  "wink": "wink.webp",
+  "puzzled": "puzzled.webp",
+  "happy": "happy.webp",
+  "dream-doctor": "dream-doctor.webp"
+ },
+ "events": {
+  "idle": "idle",
+  "blink": "sleep",
+  "typing": "focus",
+  "fast": "starry",
+  "drowsy": "lookup",
+  "sleep": "sleep",
+  "wake": "sulky",
+  "click": "wink",
+  "rightClick": "puzzled",
+  "backspace": "cry",
+  "shortcut": "smug"
+ },
+ "keys": [],
+ "effects": {
+  "sparkles": true,
+  "sleep": {
+   "type": "dream",
+   "picture": "dream-doctor"
+  }
+ }
+}

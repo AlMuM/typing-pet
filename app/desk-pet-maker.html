@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌宠模板</title>
+<!-- Make your own desk pet: colours, one picture per face, which face she
+     pulls for what, key bindings, what she dreams of, where she sits. Starts
+     from one of the three that ship; saved in this browser and exported as
+     one .json file with the pictures inside. Serve app/ over HTTP, or open it from the app's tray. -->
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="desk-pet-maker.css">
+</head>
+<body>
+<main class="maker">
+ <section class="maker-stage" aria-label="预览">
+  <div class="stage"><ol class="kc" aria-hidden="true"></ol><canvas class="pet" width="1120" height="680" role="img" aria-label="桌宠预览"></canvas></div>
+  <p class="muted">预览会自动演示打字、快捷键、鼠标、退格、睡觉和被吵醒，Ctrl+S 也会触发你绑定的按键。</p>
+  <p id="maker-error" class="maker-error" role="alert" hidden></p>
+ </section>
+ <form class="maker-form" id="maker" autocomplete="off">
+  <fieldset>
+   <legend>模板</legend>
+   <label for="maker-start">从哪个开始</label>
+   <div class="row"><select id="maker-start"></select><button type="button" id="maker-open">打开</button><button type="button" id="maker-delete" class="quiet">删除</button></div>
+   <label for="maker-name">名字</label>
+   <input id="maker-name" maxlength="40" required>
+  </fieldset>
+
+  <fieldset id="maker-colors">
+   <legend>颜色</legend>
+   <div class="row">
+    <label class="color"><input type="color" id="maker-tint">主题色（按键高亮、提示条）</label>
+    <label class="color"><input type="color" id="maker-paw">爪子颜色</label>
+   </div>
+  </fieldset>
+
+  <div id="maker-figure">
+  <fieldset>
+   <legend>差分图</legend>
+   <p class="muted">每张图要同样大小、同样姿势，只换表情，切换时才不会跳。建议透明背景的 PNG 或 WebP，太大的图会自动缩到 768px 高。</p>
+   <ul id="maker-faces" class="faces"></ul>
+   <div class="row">
+    <label class="sr-only" for="maker-new-face">新差分图名字</label>
+    <input id="maker-new-face" placeholder="名字，比如 angry" maxlength="32">
+    <label class="button" for="maker-new-file">添加图片</label><input type="file" id="maker-new-file" accept="image/png,image/webp,image/jpeg" class="sr-only">
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend>什么时候用哪张</legend>
+   <div id="maker-events" class="grid"></div>
+  </fieldset>
+
+  <fieldset>
+   <legend>按键绑定</legend>
+   <p class="muted">按下这些键时换成指定的差分图，比如 Ctrl+S、Enter、F5。优先于上面的退格和 Ctrl 快捷键。</p>
+   <ul id="maker-keys" class="keys"></ul>
+   <button type="button" id="maker-add-key">添加按键</button>
+  </fieldset>
+
+  <fieldset>
+   <legend>睡觉和特效</legend>
+   <div class="row" role="radiogroup" aria-label="睡着时">
+    <label><input type="radio" name="sleep" value="dream">做梦（梦里显示一张图）</label>
+    <label><input type="radio" name="sleep" value="zzz">Zzz</label>
+    <label><input type="radio" name="sleep" value="none">什么都不显示</label>
+   </div>
+   <label for="maker-dream">梦里的图</label>
+   <select id="maker-dream"></select>
+   <label><input type="checkbox" id="maker-sparkles">打字很快时冒星星</label>
+  </fieldset>
+
+  <fieldset>
+   <legend>位置和大小</legend>
+   <div id="maker-layout" class="grid"></div>
+  </fieldset>
+  </div>
+  <p id="maker-shu-note" class="muted" hidden>小龙泡泡是用单独的部件画的，只能换颜色。想换差分图，请从猫猫普瑞赛思或苹果乐开始。</p>
+
+  <div class="actions">
+   <button type="button" id="maker-save" class="primary">保存到本机</button>
+   <button type="button" id="maker-use" hidden>保存并用作桌宠</button>
+   <button type="button" id="maker-export">导出模板文件</button>
+   <label class="button" for="maker-import">导入模板文件</label><input type="file" id="maker-import" accept="application/json,.json" class="sr-only">
+  </div>
+  <p id="maker-status" class="muted" role="status"></p>
+ </form>
+</main>
+<script type="module" src="desk-pet-maker.mjs"></script>
+</body>
+</html>

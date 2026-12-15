@@ -1,0 +1,45 @@
+/* Desk-pet template maker. Colours come from theme.css. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+.maker{display:grid;grid-template-columns:minmax(0,584px) minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+@media(max-width:900px){.maker{grid-template-columns:minmax(0,1fr)}}
+.maker-stage{position:sticky;top:16px}
+@media(max-width:900px){.maker-stage{position:static}}
+.stage{position:relative;width:100%;aspect-ratio:560/380;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.pet{position:absolute;left:0;bottom:0;width:100%;height:89.5%}
+.kc{position:absolute;right:12px;top:12px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;align-items:flex-end}
+.kc li{display:flex;align-items:center;gap:4px;padding:5px 7px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--tile-shadow)}
+.kc kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid var(--kc-tint);border-bottom:3px solid color-mix(in srgb,var(--kc-tint) 70%,#000);background:var(--kc-tint);color:var(--kc-on-tint,#fff);font:600 14px/20px -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;text-align:center;white-space:nowrap}
+.kc li[data-kind=text] kbd{background:var(--paper);color:var(--ink);letter-spacing:.04em}
+.kc .plus{color:var(--muted);font:600 12px/1 sans-serif}
+.muted{color:var(--muted);margin:4px 0}
+.maker-error{color:var(--error);margin:8px 0;font-weight:600}
+.maker-form{display:flex;flex-direction:column;gap:12px;min-width:0}
+fieldset{margin:0;padding:12px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{padding:0 6px;font-weight:700}
+label{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>label{display:flex;gap:6px;align-items:center}
+input,select,button,.button{font:inherit;color:var(--text);background:var(--paper);border:1px solid var(--border);padding:4px 8px;min-height:32px}
+input[type=color]{padding:2px;width:44px}
+input[type=range]{padding:0;flex:1;min-width:0;width:0}
+.grid .row{flex-wrap:nowrap}
+output{min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=radio],input[type=checkbox]{min-height:0}
+button,.button{display:inline-flex;align-items:center;cursor:pointer;background:var(--surface)}
+button.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+button.quiet{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input.sr-only:focus-visible+*,.sr-only:focus-visible{outline:none}
+label.button:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.faces li{display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--border);background:var(--paper)}
+.faces img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--soft)}
+.faces .face-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.faces .row{gap:4px}
+.faces button,.faces .button{min-height:28px;padding:2px 6px;font-size:12px}
+.grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 10px;align-items:center}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+fieldset>button{align-self:flex-start}

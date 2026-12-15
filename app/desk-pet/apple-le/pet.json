@@ -1,0 +1,58 @@
+{
+ "format": "catgirlfriend-desk-pet",
+ "version": 1,
+ "id": "apple-le",
+ "name": "苹果乐",
+ "kind": "figure",
+ "colors": {
+  "tint": "#c8352a",
+  "paw": "#fffaf2"
+ },
+ "layout": {
+  "x": 1660,
+  "top": 270,
+  "scale": 1.6,
+  "desk": 420,
+  "pawSize": 62,
+  "paws": {
+   "L": [
+    1260,
+    830
+   ],
+   "R": [
+    2070,
+    905
+   ]
+  }
+ },
+ "faces": {
+  "idle": "idle.webp",
+  "focus": "focus.webp",
+  "happy": "happy.webp",
+  "wink": "wink.webp",
+  "sleep": "sleep.webp",
+  "pouting": "pouting.webp",
+  "pie": "pie.webp"
+ },
+ "events": {
+  "idle": "idle",
+  "blink": "sleep",
+  "typing": "focus",
+  "fast": "happy",
+  "drowsy": "idle",
+  "sleep": "sleep",
+  "wake": "pouting",
+  "click": "wink",
+  "rightClick": "pouting",
+  "backspace": "pouting",
+  "shortcut": "wink"
+ },
+ "keys": [],
+ "effects": {
+  "sparkles": true,
+  "sleep": {
+   "type": "dream",
+   "picture": "pie"
+  }
+ }
+}
