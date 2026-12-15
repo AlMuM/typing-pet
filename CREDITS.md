@@ -32,7 +32,7 @@
 
 | 文件 | 来源 |
 | --- | --- |
-| `idle` `focus` `happy` `wink` `pouting` `sleep` | AI 重绘，参考 [ZIYAN137/apple-le](https://github.com/ZIYAN137/apple-le) 的苹果乐 Codex 宠物形象 |
+| `idle` `focus` `happy` `wink` `pouting` `sleep` `pie` | AI 重绘，参考 [ZIYAN137/apple-le](https://github.com/ZIYAN137/apple-le) 的苹果乐 Codex 宠物形象 |
 
 - 本项目没有收录 apple-le 的精灵图原件
 
