@@ -47,3 +47,7 @@ npm run dist     # 打 Windows 安装包（在 Windows 上）
 ```
 
 每次推到 main，GitHub Actions 都会构建 Windows 安装包。如果 `package.json` 里的版本号还没有对应的 Release，就会自动发布 `v<版本号>`。
+
+## 素材来源
+
+角色版权归原作者所有，各素材出处见 [CREDITS.md](CREDITS.md)。如需删除，请开 Issue。
