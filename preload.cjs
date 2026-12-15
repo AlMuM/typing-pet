@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld('typingPet',{
  onSettings:callback=>{ipcRenderer.on('pet:settings',(_,value)=>callback(value))},
  getSettings:()=>ipcRenderer.invoke('pet:get-settings'),
  reportTemplates:list=>ipcRenderer.send('pet:templates',list),
+ openMenu:()=>ipcRenderer.send('pet:menu'),
  use:id=>ipcRenderer.send('pet:use',id),
 });

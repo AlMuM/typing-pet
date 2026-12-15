@@ -48,3 +48,7 @@ onSavedChange(()=>{report();if(settings.pet.startsWith('saved:')){loaded=null;lo
 
 function tick(){const now=performance.now();chips.render(now);pet?.frame(now);requestAnimationFrame(tick)}
 apply(bridge?await bridge.getSettings():settings);report();requestAnimationFrame(tick);
+
+// Right-click opens the same menu as the tray icon. On Windows the drag area
+// sends this to the main process directly; this covers the other systems.
+document.addEventListener('contextmenu',e=>{e.preventDefault();window.typingPet?.openMenu?.()});

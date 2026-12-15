@@ -1,6 +1,6 @@
 // Settings kept in the user's app data folder as one small JSON file.
 const fs=require('node:fs'),path=require('node:path');
-const DEFAULTS={pet:'builtin:priestess',size:.8,keycast:true,typed:false,locked:false,position:null};
+const DEFAULTS={pet:'builtin:priestess',size:.8,keycast:true,typed:true,locked:false,position:null};
 const SIZES=[.6,.8,1];
 function normalize(v){
  const out={...DEFAULTS};
@@ -12,7 +12,7 @@ function normalize(v){
 }
 function createSettings(dir){
  const file=path.join(dir,'settings.json');
- let value;try{value=normalize(JSON.parse(fs.readFileSync(file,'utf8')))}catch{value=normalize({})}
- return {get:()=>({...value}),set(patch){value=normalize({...value,...patch});try{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,1))}catch{}return {...value}}};
+ let value,isNew=false;try{value=normalize(JSON.parse(fs.readFileSync(file,'utf8')))}catch(error){isNew=error?.code==='ENOENT';value=normalize({})}
+ return {isNew,get:()=>({...value}),set(patch){value=normalize({...value,...patch});try{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,1))}catch{}return {...value}}};
 }
 module.exports={createSettings,normalize,DEFAULTS,SIZES};

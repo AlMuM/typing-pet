@@ -46,6 +46,9 @@ function createPet(){
  pet.loadURL('app://pet/pet.html');
  pet.on('moved',()=>{const [x,y]=pet.getPosition();settings.set({position:{x,y}})});
  pet.on('close',e=>{if(!quitting){e.preventDefault();pet.hide()}});
+ // The whole window is a drag area, so on Windows a right-click there is a
+ // system menu request; show ours instead.
+ pet.on('system-context-menu',e=>{e.preventDefault();popupMenu()});
  applyLock();
 }
 function applyLock(){if(pet&&!pet.isDestroyed())pet.setIgnoreMouseEvents(settings.get().locked,{forward:true})}
@@ -80,11 +83,11 @@ function startHook(){
  }catch(error){console.error('input hook failed',error);return false}
 }
 
-function buildMenu(){
- if(!tray)return;
+// The same menu opens from the tray icon and from a right-click on the pet.
+function menuTemplate(){
  const s=settings.get();
  const radio=(list)=>list.map(p=>({label:p.name,type:'radio',checked:s.pet===p.id,click:()=>update({pet:p.id})}));
- tray.setContextMenu(Menu.buildFromTemplate([
+return [
   {label:'角色',submenu:[...radio(BUILTINS),...(saved.length?[{type:'separator'},...radio(saved)]:[])]},
   {label:'编辑模板…',click:openMaker},
   {type:'separator'},
@@ -92,13 +95,24 @@ function buildMenu(){
   {label:'显示按键提示',type:'checkbox',checked:s.keycast,click:item=>update({keycast:item.checked})},
   {label:'按键提示里显示打出的字',type:'checkbox',checked:s.typed,enabled:s.keycast,click:item=>update({typed:item.checked}),toolTip:'会显示你打的每个字，包括密码'},
   {label:'锁定位置（鼠标可穿透）',type:'checkbox',checked:s.locked,click:item=>update({locked:item.checked})},
-  {label:'开机启动',type:'checkbox',checked:app.getLoginItemSettings().openAtLogin,click:item=>{app.setLoginItemSettings({openAtLogin:item.checked});buildMenu()}},
+  {label:'开机启动',type:'checkbox',checked:app.getLoginItemSettings(loginQuery()).openAtLogin,click:item=>{app.setLoginItemSettings({...loginQuery(),openAtLogin:item.checked});buildMenu()}},
   {type:'separator'},
   {label:'显示桌宠',click:()=>pet?.showInactive()},
   {label:'退出',click:()=>{quitting=true;app.quit()}},
- ]));
+ ];
+}
+function buildMenu(){if(tray)tray.setContextMenu(Menu.buildFromTemplate(menuTemplate()))}
+function popupMenu(){if(pet&&!pet.isDestroyed())Menu.buildFromTemplate(menuTemplate()).popup({window:pet})}
+// Start with the computer, unless the user turns it off. The portable build
+// runs from a temporary copy, so point Windows at the .exe the user kept.
+const loginQuery=()=>process.env.PORTABLE_EXECUTABLE_FILE?{path:process.env.PORTABLE_EXECUTABLE_FILE}:{};
+function enableLoginItem(){
+ if(!app.isPackaged)return;
+ const exe=process.env.PORTABLE_EXECUTABLE_FILE;
+ app.setLoginItemSettings(exe?{openAtLogin:true,path:exe}:{openAtLogin:true});
 }
 
+ipcMain.on('pet:menu',event=>{if(event.sender===pet?.webContents)popupMenu()});
 ipcMain.handle('pet:get-settings',event=>{if(event.sender!==pet?.webContents)throw Error('Invalid sender');return settings.get()});
 // The pet window reports the saved templates so the tray can list them.
 ipcMain.on('pet:templates',(event,list)=>{
@@ -114,6 +128,7 @@ app.on('before-quit',()=>{quitting=true;try{hook?.stop()}catch{}});
 app.on('window-all-closed',e=>e.preventDefault());
 app.whenReady().then(()=>{
  settings=createSettings(app.getPath('userData'));
+ if(settings.isNew)enableLoginItem();
  serve();createPet();
  const icon=nativeImage.createFromPath(path.join(__dirname,'build','tray.png'));
  tray=new Tray(icon);tray.setToolTip('打字桌宠');tray.on('click',()=>pet?.isVisible()?pet.hide():pet?.showInactive());
