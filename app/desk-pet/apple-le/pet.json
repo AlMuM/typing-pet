@@ -31,8 +31,7 @@
   "happy": "happy.webp",
   "wink": "wink.webp",
   "sleep": "sleep.webp",
-  "pouting": "pouting.webp",
-  "pie": "pie.webp"
+  "pouting": "pouting.webp"
  },
  "events": {
   "idle": "idle",
@@ -51,8 +50,7 @@
  "effects": {
   "sparkles": true,
   "sleep": {
-   "type": "dream",
-   "picture": "pie"
+   "type": "zzz"
   }
  }
 }
